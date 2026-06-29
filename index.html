@@ -21,6 +21,9 @@
       line-height: 1.8;
       min-height: 100vh;
       -webkit-text-size-adjust: 100%; /* iOSで自動フォント拡大を防ぐ */
+      word-break: auto-phrase; /* 日本語フレーズ境界で改行（Chrome 119+, Safari 17+） */
+      overflow-wrap: anywhere;
+      line-break: strict; /* 日本語禁則処理（句読点・小文字仮名の行頭禁止） */
     }
 
     header {
@@ -117,6 +120,10 @@
       font-size: 1.5rem;
       line-height: 1;
       flex-shrink: 0;
+    }
+
+    .favorite-item .text {
+      min-width: 0; /* flex子要素がテキスト幅で膨張するのを防ぐ */
     }
 
     .favorite-item .text strong {
