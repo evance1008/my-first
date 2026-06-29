@@ -20,6 +20,7 @@
       color: #3a3330;
       line-height: 1.8;
       min-height: 100vh;
+      -webkit-text-size-adjust: 100%; /* iOSで自動フォント拡大を防ぐ */
     }
 
     header {
@@ -137,10 +138,102 @@
       color: #a09088;
     }
 
+    /* タブレット */
+    @media (max-width: 640px) {
+      header {
+        padding: 48px 20px 36px;
+      }
+
+      header h1 {
+        font-size: 1.9rem;
+      }
+
+      main {
+        padding: 32px 16px 64px;
+      }
+
+      section {
+        padding: 28px 24px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* スマートフォン */
     @media (max-width: 480px) {
-      header h1 { font-size: 1.7rem; }
-      section { padding: 28px 22px; }
-      .favorites-grid { grid-template-columns: 1fr 1fr; }
+      header {
+        padding: 40px 16px 28px;
+      }
+
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      header p.tagline {
+        font-size: 0.9rem;
+      }
+
+      .avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 36px;
+        margin-bottom: 14px;
+      }
+
+      main {
+        padding: 24px 12px 56px;
+      }
+
+      section {
+        padding: 22px 18px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+
+      section h2 {
+        font-size: 1rem;
+      }
+
+      section p {
+        font-size: 0.95rem;
+      }
+
+      .favorites-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .favorite-item {
+        padding: 14px 12px;
+        gap: 10px;
+      }
+
+      .favorite-item .icon {
+        font-size: 1.3rem;
+      }
+
+      .favorite-item .text strong {
+        font-size: 0.9rem;
+      }
+
+      .favorite-item .text span {
+        font-size: 0.78rem;
+      }
+    }
+
+    /* 極小スマートフォン（320px以下） */
+    @media (max-width: 360px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      .favorites-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .favorite-item {
+        padding: 14px 16px;
+      }
     }
   </style>
 </head>
