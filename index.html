@@ -21,6 +21,8 @@
       line-height: 1.8;
       min-height: 100vh;
       -webkit-text-size-adjust: 100%; /* iOSで自動フォント拡大を防ぐ */
+      line-break: strict;        /* 助詞・句読点の行頭禁則を厳格に適用 */
+      overflow-wrap: break-word; /* 長い単語のはみ出しを防ぐ */
     }
 
     header {
@@ -198,41 +200,34 @@
         font-size: 0.95rem;
       }
 
-      .favorites-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
-      .favorite-item {
-        padding: 14px 12px;
-        gap: 10px;
-      }
-
-      .favorite-item .icon {
-        font-size: 1.3rem;
-      }
-
-      .favorite-item .text strong {
-        font-size: 0.9rem;
-      }
-
-      .favorite-item .text span {
-        font-size: 0.78rem;
-      }
-    }
-
-    /* 極小スマートフォン（320px以下） */
-    @media (max-width: 360px) {
-      header h1 {
-        font-size: 1.5rem;
-      }
-
+      /* 1カラムにして語句の途中改行を防ぐ */
       .favorites-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
       }
 
       .favorite-item {
         padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .favorite-item .icon {
+        font-size: 1.4rem;
+      }
+
+      .favorite-item .text strong {
+        font-size: 0.95rem;
+      }
+
+      .favorite-item .text span {
+        font-size: 0.85rem;
+      }
+    }
+
+    /* 極小スマートフォン（360px以下） */
+    @media (max-width: 360px) {
+      header h1 {
+        font-size: 1.5rem;
       }
     }
   </style>
